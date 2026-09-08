@@ -27,6 +27,8 @@ const gravity = earthGravity * timeScale * timeScale; // ~129 units/s^2
 const cameraPosition: [number, number, number] = [100, 0, 0];
 const cameraZoom = 5;
 
+const maxCoins = 5;
+
 interface IProps {
   addToScore: (toAdd: number) => void;
   adminMode: boolean;
@@ -215,8 +217,8 @@ export default function Scene({
       />
       <StaticText
         coins={coins}
-        maxCoins={5}
-        maxScore={pointBins.reduce((total, bin) => total + bin.score, 0)}
+        maxCoins={maxCoins}
+        maxScore={maxCoins * Math.max(...pointBins.map((bin) => bin.score))}
         score={score}
       />
       <Center>
