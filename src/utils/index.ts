@@ -13,7 +13,7 @@ import {
   Vector3
 } from 'three';
 import { rgb, RGBColor } from 'd3-color';
-import { interpolateHsl } from 'd3-interpolate';
+import { interpolateHslLong } from 'd3-interpolate';
 
 /* eslint-disable-next-line import-x/no-named-as-default-member */
 const { primitives, transforms, booleans } = modeling;
@@ -302,17 +302,17 @@ const rgbToHexColor = (color: RGBColor) =>
   (Math.round(color.g) << 8) |
   Math.round(color.b);
 
-const minScore = 50;
+const minScore = 200;
 const maxScore = 1500;
-const scoreStep = 50;
-const scoreMinWidth = 10;
-const scoreMaxWidth = 60;
+const scoreStep = 100;
+const scoreMinWidth = 8;
+const scoreMaxWidth = 16;
 const scoreJitter = 0.2;
 
 // bin color reads as a value scale: wide/cheap bins are green, narrow/rich gold
-const lowScoreColor = '#a4a58f';
-const highScoreColor = '#35e469';
-const scoreColorScale = interpolateHsl(lowScoreColor, highScoreColor);
+const lowScoreColor = '#a0a07d';
+const highScoreColor = '#00ff00';
+const scoreColorScale = interpolateHslLong(lowScoreColor, highScoreColor);
 
 const scoreToColor = (score: number) => {
   // normalize against the fixed score bounds rather than this board's own range
@@ -340,12 +340,16 @@ const widthToScore = (width: number) => {
 
 export const createPointBins = () => {
   const result: PointBin[] = [];
-  const points = 3 + Math.round(Math.random() * 3);
+  const points = 5 + Math.round(Math.random() * 5);
 
   let remainingWidth = backboardSize[1];
   let yOffset = 0;
   for (let i = 0; i < points; i++) {
-    const minWidth = 10;
+    if (remainingWidth <= 0) {
+      break;
+    }
+
+    const minWidth = scoreMinWidth;
     const maxWidth = remainingWidth - minWidth * (points - i - 1);
     const width =
       i + 1 == points
