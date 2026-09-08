@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Text3D } from '@react-three/drei';
+import { Text } from '@react-three/drei';
 
 interface IProps {
   score: number;
@@ -16,26 +16,26 @@ export default function StaticText({
 }: IProps) {
   return (
     <Fragment>
-      <Text3D
-        font="/fonts/dm_mono.json"
-        height={1}
-        position={[0, 65, -35]}
+      <Text
+        anchorX="left"
+        font="/fonts/DMMono-Regular.ttf"
+        position={[0, 70, 45]}
         rotation={[0, Math.PI / 2, 0]}
-        size={5}
-      >
-        Coins: {coins}/{maxCoins}
-        <meshStandardMaterial color="red" />
-      </Text3D>
-      <Text3D
-        font="/fonts/dm_mono.json"
-        height={1}
-        position={[0, 65, 65]}
-        rotation={[0, Math.PI / 2, 0]}
-        size={5}
+        scale={5}
       >
         Score: {score}/{maxScore}
         <meshStandardMaterial color="green" />
-      </Text3D>
+      </Text>
+      <Text
+        anchorX="right"
+        font="/fonts/DMMono-Regular.ttf"
+        position={[0, 70, -45]}
+        rotation={[0, Math.PI / 2, 0]}
+        scale={5}
+      >
+        Coins: {coins}/{maxCoins}
+        <meshStandardMaterial color="red" />
+      </Text>
     </Fragment>
   );
 }
