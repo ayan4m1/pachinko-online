@@ -307,7 +307,7 @@ const maxScore = 1500;
 const scoreStep = 100;
 const scoreMinWidth = 8;
 const scoreMaxWidth = 16;
-const scoreJitter = 0.2;
+const scoreJitter = 0.7;
 
 // bin color reads as a value scale: wide/cheap bins are green, narrow/rich gold
 const lowScoreColor = '#a0a07d';
@@ -326,7 +326,7 @@ const scoreToColor = (score: number) => {
   return rgbToHexColor(rgb(scoreColorScale(t)));
 };
 
-// narrow bins pay the most: 1500 at width 10 falling linearly to 50 at width 60
+// narrow bins pay the most
 const widthToScore = (width: number) => {
   const t = Math.min(
     1,
