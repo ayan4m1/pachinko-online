@@ -28,7 +28,7 @@ export default function BallModel({ bodyRef, meshRef }: IProps) {
         <meshPhysicalMaterial {...ballMat} />
         <Outlines color={0x262323} thickness={2} />
       </mesh>
-      <BallCollider args={[ballRadius]} friction={0.4} />
+      <BallCollider args={[ballRadius]} friction={0.2} />
     </RigidBody>
   );
 }
