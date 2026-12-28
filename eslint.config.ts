@@ -13,16 +13,15 @@ export default defineConfig(
   importConfigs.recommended,
   importConfigs.react,
   importConfigs.typescript,
-  reactPlugin.configs.flat['recommended'],
+  reactPlugin.configs.flat.recommended,
+  reactPlugin.configs.flat['jsx-runtime'],
   reactHooksPlugin.configs.flat['recommended-latest'],
   {
     languageOptions: {
       globals: globals.browser
     },
     rules: {
-      'react/jsx-uses-react': 0,
       'react/jsx-sort-props': 2,
-      'react/react-in-jsx-scope': 0,
       'react/no-unknown-property': 0
     },
     settings: {
